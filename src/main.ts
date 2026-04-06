@@ -1,4 +1,7 @@
+import { Apple, AppWindow, ArrowRight, ChevronDown, ChevronsLeftRightEllipsis, createIcons, GraduationCap, Headset, Home, LandPlot, LayoutTemplate, Mail, MapPin, Menu, MoveUpRight, Phone, Play, Settings, Sparkles, SquareCode, Star, User, Wallpaper, X } from 'lucide';
 import './style.css'
+// import { createIcons, Home, User, Settings } from 'lucide';
+
 
 
 async function loadComponent(path: string) {
@@ -42,8 +45,8 @@ function navbarMobileToggle() {
       icon.classList.remove('icon-rotate-back');
     }
 
-    icon.classList.toggle('icon-[mdi--menu]');
-    icon.classList.toggle('icon-[mdi--close]');
+    icon.classList.toggle('[data-lucide="menu"]');
+    icon.classList.toggle('[data-lucide="x"]');
   });
 }
 
@@ -87,6 +90,8 @@ function initializeFAQ() {
 }
 
 async function loadPage() {
+
+
   const layout = await loadComponent('/src/layouts/main.html')
   document.querySelector<HTMLDivElement>('#app')!.innerHTML = layout;
 
@@ -94,6 +99,22 @@ async function loadPage() {
   document.querySelector<HTMLDivElement>('#content')!.innerHTML = page;
 
   await loadDataComponents()
+
+  // Initialize icons
+  createIcons({
+    icons: {
+      Home, User, Settings, Menu, X, ChevronDown, Star, Play, Apple, Sparkles, Headset, ArrowRight, LandPlot,
+      GraduationCap, MoveUpRight,
+      LayoutTemplate,
+      SquareCode,
+      AppWindow,
+      Mail,
+      Phone,
+      MapPin,
+
+    }
+  });
+
   navbarMobileToggle()
   initializeFAQ()
 }
