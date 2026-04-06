@@ -16,6 +16,37 @@ async function loadDataComponents() {
   }
 }
 
+function navbarMobileToggle() {
+  const toggle = document.querySelector('[data-toggle="mobile-menu"]') as HTMLElement;
+  const menu = document.querySelector('#mobile-menu') as HTMLElement;
+  const icon = toggle.querySelector('span') as HTMLElement;
+
+  toggle.addEventListener('click', () => {
+    const isExpanded = toggle.getAttribute('aria-expanded') === 'true';
+    toggle.setAttribute('aria-expanded', String(!isExpanded));
+
+    if (isExpanded) {
+      menu.classList.add('menu-close');
+      menu.classList.remove('menu-open');
+      icon.classList.add('icon-rotate-back');
+      icon.classList.remove('icon-rotate');
+
+      setTimeout(() => {
+        menu.classList.add('hidden');
+        menu.classList.remove('menu-close');
+      }, 300);
+    } else {
+      menu.classList.remove('hidden');
+      menu.classList.add('menu-open');
+      icon.classList.add('icon-rotate');
+      icon.classList.remove('icon-rotate-back');
+    }
+
+    icon.classList.toggle('icon-[mdi--menu]');
+    icon.classList.toggle('icon-[mdi--close]');
+  });
+}
+
 function initializeFAQ() {
   const triggers = document.querySelectorAll('.faq-trigger');
 
@@ -63,6 +94,7 @@ async function loadPage() {
   document.querySelector<HTMLDivElement>('#content')!.innerHTML = page;
 
   await loadDataComponents()
+  navbarMobileToggle()
   initializeFAQ()
 }
 

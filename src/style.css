@@ -18,4 +18,48 @@ html {
   a:hover {
     @apply text-primary;
   }
+  ::selection {
+    @apply bg-primary/60 text-white;
+  }
+}
+
+/* Mobile Menu Animations */
+@keyframes slideDown {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  to {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+}
+
+.menu-open {
+  animation: slideDown 300ms ease-out forwards;
+}
+
+.menu-close {
+  animation: slideUp 300ms ease-out forwards;
+}
+
+.icon-rotate {
+  @apply transition-transform duration-300;
+  transform: rotate(90deg);
+}
+
+.icon-rotate-back {
+  @apply transition-transform duration-300;
+  transform: rotate(0deg);
 }

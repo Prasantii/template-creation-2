@@ -1,10 +1,10 @@
 <header class="fixed top-0 z-50 bg-white w-full">
     <nav class="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
-
         <!-- Logo -->
         <div class="text-2xl font-bold bg-linear-to-r from-primary to-secondary bg-clip-text text-transparent">
             FlowSync
         </div>
+
 
         <!-- Desktop Menu -->
         <ul class="hidden md:flex items-center gap-8">
@@ -39,21 +39,37 @@
         </div>
 
         <!-- Mobile Menu Button -->
-        <button class="md:hidden" data-toggle="mobile-menu">
-            ☰
+        <button class="md:hidden" data-toggle="mobile-menu" aria-label="Toggle mobile menu" aria-expanded="false">
+            <span class="icon-[mdi--menu] size-6 text-gray-700"></span>
         </button>
+
 
     </nav>
-
-    <!-- Mobile Menu -->
-    <div id="mobile-menu" class="hidden px-6 pb-4 md:hidden">
-        <a class="block py-2">Features</a>
-        <a class="block py-2">Pricing</a>
-        <a class="block py-2">Testimonials</a>
-        <a class="block py-2">FAQ</a>
-
-        <button class="w-full mt-4 bg-black text-white py-2 rounded-lg">
-            Get Started
-        </button>
+    <div id="mobile-menu" class="hidden md:hidden bg-white border-t border-gray-100 shadow-lg">
+        <nav class="container mx-auto px-6 py-4 space-y-3">
+            <a href="#features" class="block py-2 text-gray-700 hover:text-teal-600 transition-colors font-medium">
+                Features
+            </a>
+            <a href="#pricing" class="block py-2 text-gray-700 hover:text-teal-600 transition-colors font-medium">
+                Pricing
+            </a>
+            <a href="#testimonials" class="block py-2 text-gray-700 hover:text-teal-600 transition-colors font-medium">
+                Testimonials
+            </a>
+            <a href="#faq" class="block py-2 text-gray-700 hover:text-teal-600 transition-colors font-medium">
+                FAQ
+            </a>
+            <div class="pt-4 space-y-2">
+                <button
+                    class="inline-flex items-center justify-center px-4 py-2 w-full border border-gray-200 rounded-md text-sm hover:bg-gray-100 transition-colors font-medium">
+                    Sign In
+                </button>
+                <button
+                    class="inline-flex items-center justify-center rounded-md text-sm font-medium transition-colors shadow hover:bg-primary/90 px-4 py-2 w-full bg-linear-to-r from-primary to-secondary hover:from-primary-hover hover:to-secondary-hover text-white">
+                    Get Started
+                </button>
+            </div>
+        </nav>
     </div>
+
 </header>
